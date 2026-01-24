@@ -99,9 +99,11 @@ systemctl start docker
 返回类似如下：
 
 
+
 檢查安裝版本：
 #docker compose version
 返回类似如下：
+
 
 
 
