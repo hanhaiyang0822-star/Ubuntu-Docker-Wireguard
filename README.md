@@ -8,3 +8,168 @@
 [码头工人中心 linuxserver/wireguard](https://hub.docker.com/r/linuxserver/wireguard)
 
 [在 Ubuntu 上安装 Docker 引擎](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository)
+
+## 准备。以下前 3 条为可选项：
+
+1、一个托管到 Cloudflare 的域名。
+
+2、在 Cloudflare 托管的域名下， 添加一条 DNS A 记录，将域名指向虚拟机实例外部 IP：已托管的域名，【DNS】，【添加记录】，【类型】选择 A，在【名称（必需）】下输入域名前缀，在【IPv4 地址（必需）】下输入虚拟机外部 IP 地址，关闭橙色【代理状态】，【保存】，【完成】。虚拟机实例创建完成后稍候即生效。
+
+3、为虚拟机实例外部 IPv4 启用公共 DNS PTR 记录（以 GCP 虚拟机为例） ：左侧【网络】，【网络接口】下拉，【外部 IPv4 地址】【临时】下拉，【预留静态外部 IP 地址】，在【名称】为预留静态外部 IP 地址命名，【预留】，复制外部 IPv4 地址，在【公共 DNS PTR 记录】下勾选【IPv4 启用】，在【PTR 域名】粘贴外部 IPv4 地址。稍候即生效。
+
+4、操作系统要求
+要安装 Docker Engine，您需要以下 Ubuntu 版本之一的 64 位版本
+
+5、获取 root 权限:
+```
+sudo -i
+```
+6、如果虚拟机存在非官方的 Docker 软件包请卸载他，因为 GCP 的 Ubuntu 没有预装 Docker，如果你的虚拟机是 GCP 的 Ubuntu 此步可以省略。
+您的 Linux 发行商如果提供了非官方的 Docker 软件包，在安装 Docker Engine 之前，您需要先卸载这些软件包，因为这些软件包可能会与 Docker 提供的官方软件包冲突。您必须在安装  Docker Engine  正式版之前卸载这些软件包。
+此外，Docker Engine 依赖于 containerd 和 runc。Docker Engine 将这些依赖项捆绑为一个包：containerd.io。如果您之前安装了 containerd 或 runc，请卸载它们以避免与 Docker Engine 捆绑的版本冲突。
+运行以下命令来卸载所有冲突的包：
+```
+for pkg in docker.io docker-doc docker-compose docker-compose-v2 podman-docker containerd runc; do sudo apt-get remove $pkg; done
+```
+或者：
+```
+apt remove $(dpkg --get-selections docker.io docker-compose docker-compose-v2 docker-doc podman-docker containerd runc | cut -f1)
+```
+
+系统升级是必须的：
+```
+apt update && apt upgrade -y
+```
+
+重新启动使更新生效：
+```
+reboot
+```
+
+## 在 Ubuntu 上安装 Docker Engine
+在新主机上首次安装 Docker Engine 之前，需要先设置 Docker apt 仓库。之后，就可以从该仓库安装和更新 Docker 了。
+
+我们使用官方推荐的方法：
+1、设置 Docker 的软件包存储库 apt
+在新的主机上首次安装 Docker Engine 之前，您需要设置 Docker apt存储库。之后，您可以从存储库安装和更新 Docker。
+
+```
+# 添加 Docker 官方 GPG 密钥：
+apt update
+apt install ca-certificates curl
+install -m 0755 -d /etc/apt/keyrings
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+chmod a+r /etc/apt/keyrings/docker.asc
+
+# 将软件源添加到 Apt 源：
+tee /etc/apt/sources.list.d/docker.sources <<EOF
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
+Components: stable
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+
+apt update
+```
+
+
+2、要安装最新版本，请运行：
+```
+apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
+```
+
+安装完成后，Docker 服务会自动启动。要验证 Docker 是否正在运行，请使用：
+```
+systemctl status docker
+```
+某些系统可能已禁用此功能，需要手动启动：
+```
+systemctl start docker
+```
+
+通过运行镜像来验证安装是否成功：
+```
+#docker run hello-world
+```
+返回类似如下：
+
+
+檢查安裝版本：
+#docker compose version
+返回类似如下：
+
+
+3、创建 yaml 文件
+安装nano
+#apt-get install nano
+进入根目录：
+#cd ..
+查看：
+#ls
+返回如下：
+
+
+在文件夹 opt 里创建 Wireguard 文件夹
+#mkdir /opt/wireguard
+进入 wireguard 文件夹：
+#cd /opt/wireguard
+创建 yaml 文件：
+#nano docker-compose.yml
+
+说明：
+以下28行一起复制粘贴，然后Ctrl+o 保存，Enter 确认，Ctrl+x 退出：
+1、SERVERURL=<🚨YOUR_SERVER_IP & DOMAIN_NAME> 行：<🚨YOUR_SERVER_IP & DOMAIN_NAME>是自己虚拟机的外部 IP 或指向虚拟机的外部 IP 的域名。目前还不清楚的是：1）在 Cloudflare 上添加 DNS A 记录时，代理状态是否应该开启还不清楚，但开启与否对速度影响不大，建议开启；2）在虚拟机的网络接口是否应该为 IPv4 启用公共 DNS PTR 还不清楚。开启与否对速度影响不大，建议启用。方法是在虚拟机【网络接口】的【公共 DNS PTR 记录】下加入域名，为 IPv4 启用公共 DNS PTR。
+2、SERVERPORT=<🚨PORT> 行与 - <🚨PORT>:51820/udp 行：<🚨PORT>是自己的端口号，可在0 到65535间自行定义，但两处必须一致。
+3、PEERS=<🚨n> 行，有两种设置方法：1）用逗号隔开的名称列表，名称仅限字母和数字，如：s,z,h,p；2）<🚨n>是用户数量，n个用户时，<🚨n>=n。
+参考
+
+#---
+services:
+  wireguard:
+    image: lscr.io/linuxserver/wireguard:latest
+    container_name: wireguard
+    cap_add:
+      - NET_ADMIN
+      - SYS_MODULE #optional
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+      - SERVERURL=<🚨YOUR_SERVER_IP & DOMAIN_NAME> #optional
+      - SERVERPORT=<🚨PORT> #optional
+      - PEERS=<🚨n> #optional
+      - PEERDNS=auto #optional
+      - INTERNAL_SUBNET=10.13.13.0 #optional
+      - ALLOWEDIPS=0.0.0.0/0 #optional
+      - PERSISTENTKEEPALIVE_PEERS= #optional
+      - LOG_CONFS=true #optional
+    volumes:
+      - /opt/wireguard/config:/config
+      - /lib/modules:/lib/modules #optional
+    ports:
+      - <🚨PORT>:51820/udp
+    sysctls:
+      - net.ipv4.conf.all.src_valid_mark=1
+    restart: unless-stopped
+
+启动服务器：
+#docker compose up -d
+返回类似如下：
+
+
+检查是否运行
+#docker container ls
+返回类似如下：
+
+
+在/opt/wireguar目录下导出配置文件并复制，保存文件类型为.conf，有两种方法：
+1、多用户且用名称列表时，<🚨名称>=名称，如：s,z,h,p：
+#cat /opt/wireguard/config/peer_<🚨名称>/peer_<🚨名称>.conf
+2、1个用户或多用户且未用名称列表时，<🚨n>不大于n：
+#cat /opt/wireguard/config/peer<🚨n>/peer<🚨n>.conf
+返回应该如下：
+
+
+查看容器的输出（含二维码）,客户端运行时不会显示二维码:
+#docker compose logs
