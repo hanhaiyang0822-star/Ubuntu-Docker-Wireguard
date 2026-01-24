@@ -51,6 +51,7 @@ reboot
 ```
 
 ## 在 Ubuntu 上安装 Docker Engine
+### 设置 Docker apt 仓库
 在新主机上首次安装 Docker Engine 之前，需要先设置 Docker apt 仓库。之后，就可以从该仓库安装和更新 Docker 了。
 
 我们使用官方推荐的方法：
@@ -104,10 +105,7 @@ systemctl start docker
 #docker compose version
 返回类似如下：
 
-
-
-
-3、创建 yaml 文件
+### 创建 yaml 文件
 安装nano
 ```
 apt-get install nano
@@ -191,8 +189,8 @@ docker container ls
 ```
 返回类似如下：
 
-
-在/opt/wireguar目录下导出配置文件并复制，保存文件类型为.conf，有两种方法：
+### 导出配置文件
+在/opt/wireguar目录下导出配置文件并复制，保存文件类型为.conf，有三种方法：
 1、多用户且用名称列表时，<🚨名称>=名称，如：s,z,h,p：
 ```
 cat /opt/wireguard/config/peer_<🚨名称>/peer_<🚨名称>.conf
@@ -204,7 +202,7 @@ cat /opt/wireguard/config/peer<🚨n>/peer<🚨n>.conf
 返回应该如下：
 
 
-查看容器的输出（含二维码）,客户端运行时不会显示二维码:
+3、查看容器的输出（含二维码）,客户端运行时不会显示二维码:
 ```
 docker compose logs
 ```
