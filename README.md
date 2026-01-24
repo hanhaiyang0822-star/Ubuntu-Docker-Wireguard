@@ -136,11 +136,16 @@ nano docker-compose.yml
 
 说明：
 运行以下命令，然后Ctrl+o 保存，Enter 确认，Ctrl+x 退出：
+
 1、SERVERURL=<🚨YOUR_SERVER_IP & DOMAIN_NAME> 行：<🚨YOUR_SERVER_IP & DOMAIN_NAME>是自己虚拟机的外部 IP 或指向虚拟机的外部 IP 的域名。
   目前还不清楚的是：
+  
   1）在 Cloudflare 上添加 DNS A 记录时，代理状态是否应该开启还不清楚，但开启与否对速度影响不大，建议开启；
+  
   2）在虚拟机的网络接口是否应该为 IPv4 启用公共 DNS PTR 还不清楚。开启与否对速度影响不大，建议启用。方法是在虚拟机【网络接口】的【公共 DNS PTR 记录】下加入域名，为 IPv4 启用公共 DNS PTR。
+  
 2、SERVERPORT=<🚨PORT> 行与 - <🚨PORT>:51820/udp 行：<🚨PORT>是自己的端口号，可在0 到65535间自行定义，但两处必须一致。
+
 3、PEERS=<🚨n> 行，有两种设置方法：1）用逗号隔开的名称列表，名称仅限字母和数字，如：s,z,h,p；2）<🚨n>是用户数量，n个用户时，<🚨n>=n。
 
 ```
