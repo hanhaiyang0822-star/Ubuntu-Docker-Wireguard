@@ -9,7 +9,8 @@
 
 [在 Ubuntu 上安装 Docker 引擎](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository)
 
-## 准备。以下  2、3、4  条为可选项：
+## 准备
+### 以下  2、3、4  条为可选项：
 
 1、操作系统要求
 要安装 Docker Engine，您需要 Ubuntu 的 64 位版本
