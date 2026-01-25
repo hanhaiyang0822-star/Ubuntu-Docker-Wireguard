@@ -137,7 +137,7 @@ cd /opt/wireguard
 nano docker-compose.yml
 ```
 
-自定义以下命令，然后Ctrl+o 保存，Enter 确认，Ctrl+x 退出：
+自定义以下命令，然后Ctrl+o 保存，Enter 确认，Ctrl+x 退出命令编辑：
 
 说明：
 
