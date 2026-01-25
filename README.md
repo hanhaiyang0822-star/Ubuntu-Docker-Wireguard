@@ -214,7 +214,7 @@ docker container ls
 cat /opt/wireguard/config/peer_<🚨名称>/peer_<🚨名称>.conf
 ```
 
- * 2. 1 个用户或多用户且未用名称列表时，<🚨n>不大于n：
+   * 2. 1 个用户或多用户且未用名称列表时，<🚨n>不大于n：
      
 ```
 cat /opt/wireguard/config/peer<🚨n>/peer<🚨n>.conf
