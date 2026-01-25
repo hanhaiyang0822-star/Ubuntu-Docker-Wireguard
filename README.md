@@ -25,6 +25,7 @@
 
 <img width="1432" height="785" alt="12" src="https://github.com/user-attachments/assets/9470736f-89e8-4bd9-bd21-0d8c21a2660b" />
 
+
 5、获取 root 权限:
 ```
 sudo -i
