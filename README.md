@@ -99,6 +99,7 @@ systemctl start docker
 docker run hello-world
 ```
 返回类似如下：
+
 <img width="675" height="629" alt="5" src="https://github.com/user-attachments/assets/3d2b4e4a-ee65-4718-96d7-3fa500f458f0" />
 
 檢查安裝版本：
