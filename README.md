@@ -113,7 +113,7 @@ docker compose version
 ```
 apt-get install nano
 ```
-     - 进入根目录：
+   - 进入根目录：
 ```
 cd ..
 ```
@@ -125,7 +125,7 @@ ls
 
 <img width="497" height="63" alt="6" src="https://github.com/user-attachments/assets/cb360da5-181e-43d5-9bf5-80957b097e75" />
 
-     - 在文件夹 opt 里创建 Wireguard 文件夹
+   - 在文件夹 opt 里创建 Wireguard 文件夹
 ```
 mkdir /opt/wireguard
 ```
