@@ -124,6 +124,7 @@ cd ..
 ls
 ```
 返回如下：
+
 <img width="497" height="63" alt="6" src="https://github.com/user-attachments/assets/cb360da5-181e-43d5-9bf5-80957b097e75" />
 
 在文件夹 opt 里创建 Wireguard 文件夹
@@ -195,6 +196,7 @@ services:
 docker compose up -d
 ```
 返回类似如下：
+
 <img width="675" height="269" alt="7" src="https://github.com/user-attachments/assets/e5a7b842-388b-4fd0-90f4-be748e276bb9" />
 
 检查是否运行
@@ -202,6 +204,7 @@ docker compose up -d
 docker container ls
 ```
 返回类似如下：
+
 <img width="675" height="118" alt="8" src="https://github.com/user-attachments/assets/bb32a565-5bb5-4a6c-bd19-329b61eb521d" />
 
 ### 导出配置文件
@@ -216,6 +219,7 @@ cat /opt/wireguard/config/peer_<🚨名称>/peer_<🚨名称>.conf
 cat /opt/wireguard/config/peer<🚨n>/peer<🚨n>.conf
 ```
 返回应该如下：
+
 <img width="788" height="211" alt="9" src="https://github.com/user-attachments/assets/a1e9b699-88d6-44fe-bb20-ad315ad7855b" />
 
 3、查看容器的输出（含二维码）,客户端运行时不会显示二维码:
