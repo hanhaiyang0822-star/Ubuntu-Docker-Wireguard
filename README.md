@@ -19,7 +19,7 @@
 
 <img width="1857" height="702" alt="11" src="https://github.com/user-attachments/assets/f227400e-3d6b-4d01-8eec-5dba2fc2baeb" />
 
-<img width="1432" height="785" alt="12" src="https://github.com/user-attachments/assets/bec62118-b437-4f75-8b12-addb2c5943f6" />
+<img width="1432" height="785" alt="12" src="https://github.com/user-attachments/assets/9470736f-89e8-4bd9-bd21-0d8c21a2660b" />
 
 3、一个托管到 Cloudflare 的域名
 
