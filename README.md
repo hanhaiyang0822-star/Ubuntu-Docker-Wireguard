@@ -54,7 +54,7 @@ reboot
 ### 设置 Docker apt 仓库
 我们使用官方推荐的方法：
 
-#### 1、设置 Docker 的软件包存储库 apt
+- #### 1、设置 Docker 的软件包存储库 apt
 - 在新的主机上首次安装 Docker Engine 之前，您需要设置 Docker apt  存储库。之后，您可以从存储库安装和更新 Docker。
 
 ```
@@ -78,21 +78,21 @@ apt update
 ```
 
 
-#### 2、要安装最新版本 Docker，请运行：
+- #### 2、要安装最新版本 Docker，请运行：
 ```
 apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
 ```
 
-安装完成后，Docker 服务会自动启动。要验证 Docker 是否正在运行，请使用：
+   - 安装完成后，Docker 服务会自动启动。要验证 Docker 是否正在运行，请使用：
 ```
 systemctl status docker
 ```
-某些系统可能已禁用此功能，需要手动启动：
+   - 某些系统可能已禁用此功能，需要手动启动：
 ```
 systemctl start docker
 ```
 
-通过运行镜像来验证安装是否成功：
+- 通过运行镜像来验证安装是否成功：
 ```
 docker run hello-world
 ```
@@ -100,7 +100,7 @@ docker run hello-world
 
 <img width="675" height="629" alt="5" src="https://github.com/user-attachments/assets/3d2b4e4a-ee65-4718-96d7-3fa500f458f0" />
 
-檢查安裝版本：
+   - 檢查安裝版本：
 ```
 docker compose version
 ```
@@ -108,12 +108,12 @@ docker compose version
 
 <img width="487" height="24" alt="10" src="https://github.com/user-attachments/assets/53a73958-6bf6-4caa-998c-fd6ddcd09acb" />
 
-#### 创建 yaml 文件
-安装nano
+- #### 创建 yaml 文件
+     - 安装nano
 ```
 apt-get install nano
 ```
-进入根目录：
+     - 进入根目录：
 ```
 cd ..
 ```
@@ -125,7 +125,7 @@ ls
 
 <img width="497" height="63" alt="6" src="https://github.com/user-attachments/assets/cb360da5-181e-43d5-9bf5-80957b097e75" />
 
-在文件夹 opt 里创建 Wireguard 文件夹
+     - 在文件夹 opt 里创建 Wireguard 文件夹
 ```
 mkdir /opt/wireguard
 ```
