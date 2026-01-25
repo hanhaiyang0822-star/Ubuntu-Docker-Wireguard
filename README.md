@@ -107,7 +107,9 @@ docker run hello-world
 docker compose version
 ```
 返回类似如下：
-Docker Compose version vxx.xx.xx
+
+<img width="487" height="24" alt="10" src="https://github.com/user-attachments/assets/53a73958-6bf6-4caa-998c-fd6ddcd09acb" />
+
 #### 创建 yaml 文件
 安装nano
 ```
