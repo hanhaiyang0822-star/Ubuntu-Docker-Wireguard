@@ -9,21 +9,21 @@
 ### 以下  2、3、4  条为可选项：
 1.操作系统要求
 要安装 Docker Engine，您需要 Ubuntu 的 64 位版本
-2、为虚拟机实例外部 IPv4 启用公共 DNS PTR 记录（以 GCP 虚拟机为例） ：左侧【网络】，【网络接口】下拉，【外部 IPv4 地址】【临时】下拉，【预留静态外部 IP 地址】，在【名称】为预留静态外部 IP 地址命名，【预留】，复制外部 IPv4 地址，到 Cloudflare 解析（即2、3、步骤），在【公共 DNS PTR 记录】下勾选【IPv4 启用】，在【PTR 域名】粘贴域名。稍候即生效
-3、一个托管到 Cloudflare 的域名
-4、在 Cloudflare 将域名指向虚拟机实例外部 IP：已托管的域名，【DNS】，【记录】,【添加记录】，【类型】选择 A，在【名称（必需）】下输入@，在【IPv4 地址（必需）】下输入虚拟机外部 IP 地址，关闭橙色【代理状态】，【保存】，【完成】。虚拟机实例创建完成后稍候即生效
+2.为虚拟机实例外部 IPv4 启用公共 DNS PTR 记录（以 GCP 虚拟机为例） ：左侧【网络】，【网络接口】下拉，【外部 IPv4 地址】【临时】下拉，【预留静态外部 IP 地址】，在【名称】为预留静态外部 IP 地址命名，【预留】，复制外部 IPv4 地址，到 Cloudflare 解析（即2、3、步骤），在【公共 DNS PTR 记录】下勾选【IPv4 启用】，在【PTR 域名】粘贴域名。稍候即生效
+3.一个托管到 Cloudflare 的域名
+4.在 Cloudflare 将域名指向虚拟机实例外部 IP：已托管的域名，【DNS】，【记录】,【添加记录】，【类型】选择 A，在【名称（必需）】下输入@，在【IPv4 地址（必需）】下输入虚拟机外部 IP 地址，关闭橙色【代理状态】，【保存】，【完成】。虚拟机实例创建完成后稍候即生效
 
 <img width="1857" height="702" alt="11" src="https://github.com/user-attachments/assets/f227400e-3d6b-4d01-8eec-5dba2fc2baeb" />
 
 <img width="1432" height="785" alt="12" src="https://github.com/user-attachments/assets/9470736f-89e8-4bd9-bd21-0d8c21a2660b" />
 
 
-5、获取 root 权限:
+5.获取 root 权限:
 ```
 sudo -i
 ```
 
-6、您的 Linux 发行商如果提供了非官方的 Docker 软件包，在安装 Docker Engine 之前，您需要先卸载这些软件包，因为这些软件包可能会与 Docker 提供的官方软件包冲突。您必须在安装  Docker Engine  正式版之前卸载这些软件包。
+6.您的 Linux 发行商如果提供了非官方的 Docker 软件包，在安装 Docker Engine 之前，您需要先卸载这些软件包，因为这些软件包可能会与 Docker 提供的官方软件包冲突。您必须在安装  Docker Engine  正式版之前卸载这些软件包。
 此外，Docker Engine 依赖于 containerd 和 runc。Docker Engine 将这些依赖项捆绑为一个包：containerd.io。如果您之前安装了 containerd 或 runc，请卸载它们以避免与 Docker Engine 捆绑的版本冲突。
 #### 因为 GCP 的 Ubuntu 没有预装 Docker，如果你的虚拟机是 GCP 的 Ubuntu 此步可以省略
 
