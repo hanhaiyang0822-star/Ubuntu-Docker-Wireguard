@@ -26,10 +26,9 @@
 sudo -i
 ```
 
-6、如果虚拟机存在非官方的 Docker 软件包请卸载他，因为 GCP 的 Ubuntu 没有预装 Docker，因为 GCP 的 Ubuntu 没有预装 Docker，如果你的虚拟机是 GCP 的 Ubuntu 此步可以省略。
-您的 Linux 发行商如果提供了非官方的 Docker 软件包，在安装 Docker Engine 之前，您需要先卸载这些软件包，因为这些软件包可能会与 Docker 提供的官方软件包冲突。您必须在安装  Docker Engine  正式版之前卸载这些软件包。
+6、您的 Linux 发行商如果提供了非官方的 Docker 软件包，在安装 Docker Engine 之前，您需要先卸载这些软件包，因为这些软件包可能会与 Docker 提供的官方软件包冲突。您必须在安装  Docker Engine  正式版之前卸载这些软件包。
 此外，Docker Engine 依赖于 containerd 和 runc。Docker Engine 将这些依赖项捆绑为一个包：containerd.io。如果您之前安装了 containerd 或 runc，请卸载它们以避免与 Docker Engine 捆绑的版本冲突。
-
+#### 因为 GCP 的 Ubuntu 没有预装 Docker，如果你的虚拟机是 GCP 的 Ubuntu 此步可以省略
 
 运行以下命令来卸载所有冲突的包：
 ```
