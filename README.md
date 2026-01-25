@@ -56,7 +56,8 @@ reboot
 在新主机上首次安装 Docker Engine 之前，需要先设置 Docker apt 仓库。之后，就可以从该仓库安装和更新 Docker 了。
 
 我们使用官方推荐的方法：
-1、设置 Docker 的软件包存储库 apt
+
+#### 1、设置 Docker 的软件包存储库 apt
 在新的主机上首次安装 Docker Engine 之前，您需要设置 Docker apt  存储库。之后，您可以从存储库安装和更新 Docker。
 
 ```
@@ -80,7 +81,7 @@ apt update
 ```
 
 
-2、要安装最新版本 Docker，请运行：
+#### 2、要安装最新版本 Docker，请运行：
 ```
 apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
 ```
@@ -108,7 +109,7 @@ docker compose version
 ```
 返回类似如下：
 
-### 创建 yaml 文件
+#### 创建 yaml 文件
 安装nano
 ```
 apt-get install nano
@@ -137,8 +138,9 @@ cd /opt/wireguard
 nano docker-compose.yml
 ```
 
+自定义以下命令，然后Ctrl+o 保存，Enter 确认，Ctrl+x 退出：
+
 说明：
-运行以下命令，然后Ctrl+o 保存，Enter 确认，Ctrl+x 退出：
 
 1、SERVERURL=<🚨YOUR_SERVER_IP & DOMAIN_NAME> 行：<🚨YOUR_SERVER_IP & DOMAIN_NAME>是自己虚拟机的外部 IP 或指向虚拟机的外部 IP 的域名。
   目前还不清楚的是：
