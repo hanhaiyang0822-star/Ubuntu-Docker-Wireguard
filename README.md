@@ -109,11 +109,11 @@ docker compose version
 <img width="487" height="24" alt="10" src="https://github.com/user-attachments/assets/53a73958-6bf6-4caa-998c-fd6ddcd09acb" />
 
 - #### 创建 yaml 文件
-     - 安装nano
+   * 安装nano
 ```
 apt-get install nano
 ```
-   - 进入根目录：
+   * 进入根目录：
 ```
 cd ..
 ```
@@ -125,37 +125,37 @@ ls
 
 <img width="497" height="63" alt="6" src="https://github.com/user-attachments/assets/cb360da5-181e-43d5-9bf5-80957b097e75" />
 
-   - 在文件夹 opt 里创建 Wireguard 文件夹
+   * 在文件夹 opt 里创建 Wireguard 文件夹
 ```
 mkdir /opt/wireguard
 ```
-进入 wireguard 文件夹：
+   * 进入 wireguard 文件夹：
 ```
 cd /opt/wireguard
 ```
-创建 yaml 文件：
+   * 创建 yaml 文件：
 ```
 nano docker-compose.yml
 ```
 
-自定义以下命令，然后Ctrl+o 保存，Enter 确认，Ctrl+x 退出命令编辑：
+   * 自定义以下命令，然后Ctrl+o 保存，Enter 确认，Ctrl+x 退出命令编辑：
 
 说明：
 
-1、SERVERURL=<🚨YOUR_SERVER_IP & DOMAIN_NAME> 行：<🚨YOUR_SERVER_IP & DOMAIN_NAME>是自己虚拟机的外部 IP 或指向虚拟机的外部 IP 的域名。
+- 1、SERVERURL=<🚨YOUR_SERVER_IP & DOMAIN_NAME> 行：<🚨YOUR_SERVER_IP & DOMAIN_NAME>是自己虚拟机的外部 IP 或指向虚拟机的外部 IP 的域名。
   目前还不清楚的是：
   
-  1）在 Cloudflare 上添加 DNS A 记录时，代理状态是否应该开启还不清楚，但开启与否对速度影响不大，建议开启；
+   - 1）在 Cloudflare 上添加 DNS A 记录时，代理状态是否应该开启还不清楚，但开启与否对速度影响不大，建议开启；
   
-  2）在虚拟机的网络接口是否应该为 IPv4 启用公共 DNS PTR 还不清楚。开启与否对速度影响不大，建议启用。方法是在虚拟机【网络接口】的【公共 DNS PTR 记录】下加入域名，为 IPv4 启用公共 DNS PTR。
+   - 2）在虚拟机的网络接口是否应该为 IPv4 启用公共 DNS PTR 还不清楚。开启与否对速度影响不大，建议启用。方法是在虚拟机【网络接口】的【公共 DNS PTR 记录】下加入域名，为 IPv4 启用公共 DNS PTR。
   
-2、SERVERPORT=<🚨PORT> 行与 - <🚨PORT>:51820/udp 行：<🚨PORT>是自己的端口号，可在0 到65535间自行定义，但两处必须一致。
+- 2、SERVERPORT=<🚨PORT> 行与 - <🚨PORT>:51820/udp 行：<🚨PORT>是自己的端口号，可在0 到65535间自行定义，但两处必须一致。
 
-3、PEERS=<🚨n> 行，有两种设置方法：
+- 3、PEERS=<🚨n> 行，有两种设置方法：
 
-  1）用逗号隔开的名称列表，名称仅限字母和数字，如：s,z,h,p；
+   - 1）用逗号隔开的名称列表，名称仅限字母和数字，如：s,z,h,p；
 
-  2）<🚨n>是用户数量，n个用户时，<🚨n>=n。
+   - 2）<🚨n>是用户数量，n个用户时，<🚨n>=n。
 ```
 ---
 services:
@@ -189,30 +189,33 @@ services:
 
 [以上命令官方推荐](https://github.com/linuxserver/docker-wireguard?tab=readme-ov-file#docker-compose-recommended-click-here-for-more-info)
 
-启动服务器：
+- 启动服务器：
 ```
 docker compose up -d
 ```
-返回类似如下：
+- 返回类似如下：
 
 <img width="675" height="269" alt="7" src="https://github.com/user-attachments/assets/e5a7b842-388b-4fd0-90f4-be748e276bb9" />
 
-检查是否运行
+- 检查是否运行
 ```
 docker container ls
 ```
-返回类似如下：
+- 返回类似如下：
 
 <img width="675" height="118" alt="8" src="https://github.com/user-attachments/assets/bb32a565-5bb5-4a6c-bd19-329b61eb521d" />
 
-### 导出配置文件
-在/opt/wireguar目录下导出配置文件并复制，保存文件类型为.conf，有三种方法：
+- ### 导出配置文件
+   - 在/opt/wireguar目录下导出配置文件并复制，保存文件类型为.conf，有三种方法：
 
-1、多用户且用名称列表时，<🚨名称>=名称，如：s,z,h,p：
+     * 1.多用户且用名称列表时，<🚨名称>=名称，如：s,z,h,p：
+
 ```
 cat /opt/wireguard/config/peer_<🚨名称>/peer_<🚨名称>.conf
 ```
-2、1个用户或多用户且未用名称列表时，<🚨n>不大于n：
+
+   * 2.1个用户或多用户且未用名称列表时，<🚨n>不大于n：
+     
 ```
 cat /opt/wireguard/config/peer<🚨n>/peer<🚨n>.conf
 ```
@@ -220,7 +223,7 @@ cat /opt/wireguard/config/peer<🚨n>/peer<🚨n>.conf
 
 <img width="788" height="211" alt="9" src="https://github.com/user-attachments/assets/a1e9b699-88d6-44fe-bb20-ad315ad7855b" />
 
-3、查看容器的输出（含二维码）,客户端运行时不会显示二维码:
+   * 3.查看容器的输出（含二维码）,客户端运行时不会显示二维码:
 ```
 docker compose logs
 ```
