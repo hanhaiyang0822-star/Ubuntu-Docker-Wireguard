@@ -95,14 +95,16 @@ systemctl start docker
 
 通过运行镜像来验证安装是否成功：
 ```
-#docker run hello-world
+docker run hello-world
 ```
 返回类似如下：
 
 
 
 檢查安裝版本：
-#docker compose version
+```
+docker compose version
+```
 返回类似如下：
 
 ### 创建 yaml 文件
