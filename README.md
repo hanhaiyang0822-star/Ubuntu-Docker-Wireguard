@@ -30,7 +30,7 @@ sudo -i
 此外，Docker Engine 依赖于 containerd 和 runc。Docker Engine 将这些依赖项捆绑为一个包：containerd.io。如果您之前安装了 containerd 或 runc，请卸载它们以避免与 Docker Engine 捆绑的版本冲突。
    - #### 因为 GCP 的 Ubuntu 没有预装 Docker，如果你的虚拟机是 GCP 的 Ubuntu 此步可以省略
 
-运行以下命令来卸载所有冲突的包：
+- 运行以下命令来卸载所有冲突的包：
 ```
 for pkg in docker.io docker-doc docker-compose docker-compose-v2 podman-docker containerd runc; do sudo apt-get remove $pkg; done
 ```
@@ -40,24 +40,22 @@ apt remove $(dpkg --get-selections docker.io docker-compose docker-compose-v2 do
 ```
 
 
-系统升级是必须的：
+- 系统升级是必须的：
 ```
 apt update && apt upgrade -y
 ```
 
-重新启动使更新生效：
+- 重新启动使更新生效：
 ```
 reboot
 ```
 
 ## 在 Ubuntu 上安装 Docker Engine
 ### 设置 Docker apt 仓库
-在新主机上首次安装 Docker Engine 之前，需要先设置 Docker apt 仓库。之后，就可以从该仓库安装和更新 Docker 了。
-
 我们使用官方推荐的方法：
 
 #### 1、设置 Docker 的软件包存储库 apt
-在新的主机上首次安装 Docker Engine 之前，您需要设置 Docker apt  存储库。之后，您可以从存储库安装和更新 Docker。
+- 在新的主机上首次安装 Docker Engine 之前，您需要设置 Docker apt  存储库。之后，您可以从存储库安装和更新 Docker。
 
 ```
 # 添加 Docker 官方 GPG 密钥：
